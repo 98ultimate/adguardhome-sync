@@ -1,0 +1,12 @@
+services:
+  adguardhome-sync:
+    image: ghcr.io/bakito/adguardhome-sync
+    container_name: adguardhome-sync
+    command: run --config /config/adguardhome-sync.yaml
+    env_file:
+      - .env
+    volumes:
+      - ./config:/config
+    ports:
+      - ${API_PORT}:${API_PORT}
+    restart: unless-stopped
